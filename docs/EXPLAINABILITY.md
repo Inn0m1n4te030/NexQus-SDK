@@ -113,8 +113,7 @@ when a gate leaves current basis probabilities unchanged.
 
 Gate descriptions recognize verified matrices; user-defined names alone cannot
 establish semantics. Unrecognized unitaries receive a generic description plus
-calculated evidence. This is deterministic explanation, not generated narration
-from an LLM. The selected observable is a Pauli string in q0-first order; all
+calculated evidence. The selected observable is a Pauli string in q0-first order; all
 I/X/Y/Z combinations are supported. Postprocessing from an expectation to a
 classification or other score must be documented separately by the model author.
 
