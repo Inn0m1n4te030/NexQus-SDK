@@ -1,42 +1,7 @@
 # Releasing NexQus SDK
 
-This guide is for maintainers. Public changes belong in CHANGELOG.md and
-RELEASE_NOTES.md. Generated test reports and audit outputs belong in
-.release-artifacts/ or CI artifacts; keep them out of the source distribution.
-
-## Stable 1.4.0
-
-Version 1.4.0 is promoted from the CI-validated 1.4.0rc1 candidate after fresh
-TestPyPI installation and API checks. The maintainer authorized stable publication
-with CUDA hardware validation still outstanding. Retain that limitation in public
-notes; CPU checks and skipped CUDA tests are not CUDA hardware evidence.
-
-CPU validation from the release checkout:
-
-```bash
-python -m pip install -e '.[tutorial,release]'
-python scripts/check_release.py --public
-python scripts/run_notebooks.py --engine python
-python -m build
-python -m twine check --strict dist/*
-python scripts/check_distribution.py
-```
-
-Torch CPU validation adds `--require-torch`; actual CUDA validation uses
-`bash scripts/validate_cuda_release.sh` on a compatible GPU machine and must
-not be inferred from CPU parity or skips. Keep generated reports as CI artifacts.
-
-## Prepare a release
-
-The current stable version is **1.4.0**, promoted from **1.4.0rc1** after
-passing CI and fresh TestPyPI installation checks. Production promotion updates
-the version, regenerates notebooks and repeats package validation and CI.
-CUDA hardware validation remains pending; do not copy CPU reports as evidence
-of a CUDA hardware run. Collect volunteer feedback and hardware reports for
-follow-up maintenance releases.
-
 1. Update the single __version__ value in src/nexqus/__init__.py.
-2. Update the changelog, release notes and installation instructions, including
+2. Update the changelog and installation instructions, including
    notebooks/README.md and the setup/version text in scripts/build_notebooks.py.
    Regenerate all notebooks with python scripts/build_notebooks.py, then execute
    them for validation. Keep generated source notebooks free of saved outputs.
@@ -94,10 +59,10 @@ checks run before upload. Production rejects prerelease versions.
 
 TestPyPI is suitable for release candidates. Install dependencies from normal PyPI
 first, then retrieve only the SDK from TestPyPI with --no-deps. After a production
-upload, verify a fresh installation from ordinary PyPI and run smoke examples:
+upload, set `RELEASE_VERSION` to the published version, verify a fresh installation from ordinary PyPI and run smoke examples:
 
 ```bash
-python -m pip install nexqus-sdk==1.3.0
+python -m pip install "nexqus-sdk==${RELEASE_VERSION}"
 python -c 'import nexqus; print(nexqus.__version__)'
 ```
 
