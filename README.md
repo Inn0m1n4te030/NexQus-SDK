@@ -26,12 +26,14 @@ print(result.expectation('ZZ'))   # approximately 1
 
 ## Documentation
 
-- [Start here](notebooks/00_start_here.ipynb) · [Burmese quickstart](docs/BURMESE_QUICKSTART.md) · [Notebook guide](notebooks/README.md)
+- [Start here](notebooks/00_start_here.ipynb) · [Notebook guide](notebooks/README.md)
 - [API reference](docs/API.md) · [Measurement and feed-forward](docs/DYNAMIC_CIRCUITS.md) · [GPU setup](docs/GPU.md)
 - [Learning and gradients](docs/LEARNING.md) · [QML templates](docs/QML_TEMPLATES.md) · [Explaining circuit outputs](docs/EXPLAINABILITY.md)
 - [Examples](examples/) · [Benchmarks](benchmarks/README.md) · [Release history](CHANGELOG.md)
 
 To run the notebooks, use a source checkout matching your installed release and install the tutorial dependencies with `python -m pip install -e ".[tutorial]"`. See the changelog’s Unreleased section for features available only in the development checkout.
+
+A [Burmese quickstart](docs/BURMESE_QUICKSTART.md) is also available for readers who prefer to learn in Burmese.
 
 ## Contributing
 
